@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Festival Run: The Lost Lights</title>
+  <link rel="stylesheet" href="./styles/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-root">
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="brand">FESTIVAL RUN <span>THE LOST LIGHTS</span></div>
+        <div class="stats">
+          <div class="stat"><small>DIYAS</small><strong id="diya-count">0 / 10</strong></div>
+          <div class="stat"><small>TIME</small><strong id="timer">04:00</strong></div>
+        </div>
+      </div>
+      <div class="objective" id="objective">Find the 10 lost diyas around the village.</div>
+      <div class="hint" id="hint">WASD move · Mouse drag look · Space jump · E interact</div>
+    </div>
+
+    <div id="crosshair" class="hidden">+</div>
+
+    <section id="start-screen" class="screen">
+      <div class="panel title-panel">
+        <div class="eyebrow">A FESTIVAL ADVENTURE</div>
+        <h1>FESTIVAL<br><em>RUN</em></h1>
+        <p class="subtitle">THE LOST LIGHTS</p>
+        <p class="intro">A village waits in darkness. Find the missing diyas, awaken the rangoli, and bring Diwali back to life.</p>
+        <div class="how-to">
+          <span><b>W A S D</b> Move</span>
+          <span><b>Mouse drag</b> Look around</span>
+          <span><b>SPACE</b> Jump</span>
+          <span><b>E</b> Interact</span>
+        </div>
+        <button id="start-button" class="primary-button">ENTER THE VILLAGE</button>
+        <p class="tiny">Best experienced on a laptop or desktop · Sound optional</p>
+      </div>
+    </section>
+
+    <section id="pause-screen" class="screen hidden">
+      <div class="panel">
+        <div class="eyebrow">TAKE A BREATHER</div>
+        <h2>PAUSED</h2>
+        <p>Your village is waiting.</p>
+        <button id="resume-button" class="primary-button">RESUME GAME</button>
+      </div>
+    </section>
+
+    <section id="end-screen" class="screen hidden">
+      <div class="panel">
+        <div class="eyebrow" id="end-eyebrow">THE VILLAGE SHINES AGAIN</div>
+        <h2 id="end-title">FESTIVAL RESTORED!</h2>
+        <p id="end-message">You brought the light back to the village.</p>
+        <div class="final-score" id="final-score">10 / 10 DIYAS</div>
+        <button id="restart-button" class="primary-button">PLAY AGAIN</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+    <div id="interaction-prompt" class="interaction-prompt hidden">Press <b>E</b> to interact</div>
+    <div id="puzzle-panel" class="screen hidden">
+      <div class="panel puzzle-card">
+        <div class="eyebrow">THE ANCIENT RANGOLI</div>
+        <h2>RESTORE THE PATTERN</h2>
+        <p>Repeat the glowing symbol sequence. Watch carefully!</p>
+        <div id="sequence-display" class="sequence-display"></div>
+        <div class="puzzle-buttons">
+          <button data-symbol="sun" class="symbol-button">☀</button>
+          <button data-symbol="lotus" class="symbol-button">✿</button>
+          <button data-symbol="star" class="symbol-button">✦</button>
+        </div>
+        <p id="puzzle-feedback" class="puzzle-feedback">Memorize the sequence, then enter it.</p>
+        <button id="close-puzzle" class="secondary-button">CLOSE</button>
+      </div>
+    </div>
+    <div id="mobile-note">Use WASD and mouse on a computer for the best experience.</div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
