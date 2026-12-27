@@ -1,10 +1,10 @@
 import * as THREE from "three";
 
 const sounds = {
-  collect: new Audio("./sounds/collect.mp3"),
-  correct: new Audio("./sounds/correct.mp3"),
-  victory: new Audio("./sounds/victory.mp3"),
-  warning: new Audio("./sounds/warning.mp3")
+  collect: new Audio("../sounds/collect.mp3"),
+correct: new Audio("../sounds/correct.mp3"),
+victory: new Audio("../sounds/victory.mp3"),
+warning: new Audio("../sounds/warning.mp3")
 };
 
 function playSound(name) {
